@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Yogesh Govind Pawar — AIML Engineer & Data Analyst</title>
+<meta name="description" content="Portfolio of Yogesh Govind Pawar — Computer Science (AIML) student, aspiring AI/ML engineer, data analyst and software developer." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0a0f;
+    --surface:#11121a;
+    --card:rgba(255,255,255,0.04);
+    --border:rgba(255,255,255,0.08);
+    --text:#e8e9ee;
+    --muted:#9aa0ad;
+    --primary:#7c5cff;     /* indigo-violet */
+    --primary-2:#22d3ee;   /* cyan accent */
+    --accent:#f472b6;      /* pink accent */
+    --glow:0 10px 40px -10px rgba(124,92,255,.55);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+    overflow-x:hidden;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Space Grotesk','Inter',sans-serif;letter-spacing:-.02em;line-height:1.1}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;display:block}
+  .container{max-width:1200px;margin:0 auto;padding:0 24px}
+  .gradient-text{
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  .glass{
+    background:var(--card);
+    border:1px solid var(--border);
+    backdrop-filter:blur(14px);
+    -webkit-backdrop-filter:blur(14px);
+    border-radius:16px;
+  }
+  .glass:hover{border-color:rgba(124,92,255,.4)}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:12px 22px;border-radius:12px;font-weight:600;font-size:14px;
+    transition:all .25s ease;border:1px solid transparent;cursor:pointer;
+  }
+  .btn-primary{
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));
+    color:#0a0a0f;box-shadow:var(--glow);
+  }
+  .btn-primary:hover{transform:translateY(-2px);box-shadow:0 14px 50px -10px rgba(124,92,255,.7)}
+  .btn-glass{background:var(--card);border:1px solid var(--border);color:var(--text)}
+  .btn-glass:hover{border-color:var(--primary);color:var(--primary-2)}
+  .btn-ghost{color:var(--muted);background:transparent}
+  .btn-ghost:hover{color:var(--primary-2)}
+
+  /* NAVBAR */
+  .nav{
+    position:fixed;top:0;left:0;right:0;z-index:50;
+    backdrop-filter:blur(16px);background:rgba(10,10,15,.6);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:'Space Grotesk';font-weight:700;font-size:18px}
+  .logo span{color:var(--primary-2)}
+  .nav-links{display:flex;gap:28px}
+  .nav-links a{font-size:14px;color:var(--muted);transition:color .2s}
+  .nav-links a:hover{color:var(--text)}
+  .menu-btn{display:none;background:none;border:none;color:var(--text);font-size:22px;cursor:pointer}
+  @media(max-width:768px){.nav-links{display:none}.menu-btn{display:block}}
+
+  /* HERO */
+  .hero{
+    position:relative;min-height:100vh;display:flex;align-items:center;
+    padding:140px 0 100px;overflow:hidden;
+  }
+  .hero-grid-bg{
+    position:absolute;inset:0;opacity:.07;
+    background-image:linear-gradient(var(--primary) 1px,transparent 1px),
+                     linear-gradient(90deg,var(--primary) 1px,transparent 1px);
+    background-size:60px 60px;
+    -webkit-mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+            mask-image:radial-gradient(ellipse at center,#000 30%,transparent 75%);
+  }
+  .blob{position:absolute;border-radius:50%;filter:blur(120px);pointer-events:none}
+  .blob-1{top:20%;left:-200px;width:450px;height:450px;background:rgba(124,92,255,.18);animation:pulse 6s ease-in-out infinite}
+  .blob-2{bottom:0;right:-200px;width:520px;height:520px;background:rgba(34,211,238,.15)}
+  @keyframes pulse{0%,100%{opacity:.6}50%{opacity:1}}
+
+  .hero-grid{
+    position:relative;display:grid;grid-template-columns:1.4fr 1fr;gap:60px;align-items:center;
+  }
+  @media(max-width:900px){.hero-grid{grid-template-columns:1fr;gap:50px;text-align:center}}
+
+  .pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px;justify-content:flex-start}
+  @media(max-width:900px){.pills{justify-content:center}}
+  .pill{
+    display:inline-flex;align-items:center;gap:8px;padding:7px 14px;
+    border-radius:999px;font-size:12px;color:var(--muted);
+    background:var(--card);border:1px solid var(--border);
+  }
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--primary);position:relative}
+  .dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:var(--primary);animation:ping 1.6s ease-out infinite;opacity:.7}
+  @keyframes ping{0%{transform:scale(1);opacity:.7}80%,100%{transform:scale(2.4);opacity:0}}
+
+  .hero h1{font-size:clamp(2.5rem,7vw,5.5rem);font-weight:700;margin-bottom:20px}
+  .role-line{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:18px;font-weight:500;margin-bottom:24px}
+  @media(max-width:900px){.role-line{justify-content:center}}
+  .role-line .sep{width:6px;height:6px;border-radius:50%;background:var(--primary)}
+  .role-line .muted{color:var(--muted)}
+  .hero p.lead{color:var(--muted);font-size:17px;max-width:560px;margin-bottom:32px}
+  @media(max-width:900px){.hero p.lead{margin-left:auto;margin-right:auto}}
+  .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:40px}
+  @media(max-width:900px){.cta{justify-content:center}}
+
+  .stats{display:flex;gap:32px;padding-top:30px;border-top:1px solid var(--border);justify-content:flex-start}
+  @media(max-width:900px){.stats{justify-content:center}}
+  .stat .num{font-family:'Space Grotesk';font-size:30px;font-weight:700}
+  .stat .label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.15em;margin-top:4px}
+  .stat-divider{width:1px;background:var(--border)}
+
+  /* PROFILE PIC */
+  .profile-wrap{position:relative;display:flex;justify-content:center}
+  .ring{position:absolute;inset:-30px;border-radius:50%;border:1px solid rgba(124,92,255,.25);animation:spin 22s linear infinite}
+  .ring::before{content:"";position:absolute;top:0;left:50%;width:12px;height:12px;border-radius:50%;background:var(--primary);transform:translate(-50%,-50%);box-shadow:0 0 16px var(--primary)}
+  .ring-2{position:absolute;inset:-12px;border-radius:50%;border:1px dashed rgba(34,211,238,.3);animation:spin 32s linear infinite reverse}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .profile-glow{position:absolute;inset:0;background:linear-gradient(135deg,var(--primary),var(--primary-2));border-radius:50%;filter:blur(60px);opacity:.4}
+  .profile{
+    position:relative;width:340px;height:340px;border-radius:50%;
+    padding:3px;background:linear-gradient(135deg,var(--primary),var(--primary-2),var(--accent));
+  }
+  .profile img{width:100%;height:100%;border-radius:50%;object-fit:cover;background:var(--surface)}
+  @media(max-width:480px){.profile{width:260px;height:260px}}
+
+  .float-card{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 14px}
+  .float-card .ic{width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:16px}
+  .float-card .lbl{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em}
+  .float-card .val{font-size:13px;font-weight:600}
+  .fc-1{top:-10px;right:-30px;background:var(--card);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(14px)}
+  .fc-1 .ic{background:rgba(124,92,255,.15);border:1px solid rgba(124,92,255,.3)}
+  .fc-2{bottom:-10px;left:-30px;background:var(--card);border:1px solid var(--border);border-radius:14px;backdrop-filter:blur(14px)}
+  .fc-2 .ic{background:rgba(34,211,238,.15);border:1px solid rgba(34,211,238,.3)}
+
+  /* MARQUEE */
+  .marquee{
+    overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);
+    background:rgba(10,10,15,.5);padding:14px 0;margin-top:60px;
+  }
+  .marquee-track{display:flex;gap:48px;white-space:nowrap;animation:marquee 30s linear infinite}
+  @keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .marquee span{font-family:'Space Grotesk';font-weight:500;color:var(--muted);font-size:14px}
+  .marquee .mdot{width:5px;height:5px;border-radius:50%;background:rgba(124,92,255,.5);display:inline-block;margin-left:48px;vertical-align:middle}
+
+  /* SECTIONS */
+  section{padding:100px 0;position:relative}
+  .section-head{text-align:center;margin-bottom:64px}
+  .section-head .kicker{color:var(--primary-2);font-size:13px;font-weight:600;letter-spacing:.25em;margin-bottom:12px;text-transform:uppercase}
+  .section-head h2{font-size:clamp(2rem,4vw,3rem);font-weight:700}
+
+  /* ABOUT */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+  @media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+  .about-card{padding:32px}
+  .about-card h3{font-size:22px;margin-bottom:14px}
+  .about-card p{color:var(--muted)}
+
+  /* EDUCATION TIMELINE */
+  .timeline{position:relative;max-width:900px;margin:0 auto}
+  .timeline::before{content:"";position:absolute;left:24px;top:0;bottom:0;width:1px;background:linear-gradient(to bottom,var(--primary),var(--primary-2),transparent)}
+  .tl-item{position:relative;padding-left:64px;margin-bottom:32px}
+  .tl-item::before{content:"";position:absolute;left:18px;top:24px;width:14px;height:14px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--primary-2));box-shadow:0 0 0 4px var(--bg),0 0 18px var(--primary)}
+  .tl-card{padding:24px}
+  .tl-date{display:inline-flex;align-items:center;gap:8px;color:var(--primary-2);font-size:12px;font-weight:600;margin-bottom:10px}
+  .tl-card h3{font-size:19px;margin-bottom:6px}
+  .tl-card .sub{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .tl-meta{font-size:14px;color:var(--muted);margin-top:6px}
+  .badge{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:5px 12px;border-radius:999px;background:rgba(124,92,255,.1);border:1px solid rgba(124,92,255,.3);color:var(--primary-2);font-size:12px}
+
+  /* SKILLS */
+  .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px}
+  .skill{padding:24px;text-align:center;transition:transform .3s}
+  .skill:hover{transform:translateY(-6px)}
+  .skill .icn{font-size:34px;margin-bottom:12px}
+  .skill h4{font-size:16px;margin-bottom:6px}
+  .skill p{font-size:13px;color:var(--muted)}
+
+  /* PROJECTS */
+  .projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:24px}
+  .project{padding:28px;transition:transform .3s}
+  .project:hover{transform:translateY(-4px)}
+  .project h3{font-size:20px;margin-bottom:10px}
+  .project p{color:var(--muted);font-size:14px;margin-bottom:14px}
+  .tags{display:flex;flex-wrap:wrap;gap:6px}
+  .tag{font-size:11px;padding:4px 10px;border-radius:6px;background:rgba(124,92,255,.1);color:var(--primary-2);border:1px solid rgba(124,92,255,.2)}
+
+  /* CONTACT */
+  .contact{max-width:600px;margin:0 auto;text-align:center}
+  .contact-links{display:flex;flex-wrap:wrap;gap:14px;justify-content:center;margin-top:32px}
+
+  /* FOOTER */
+  footer{padding:40px 0;border-top:1px solid var(--border);text-align:center;color:var(--muted);font-size:13px}
+
+  /* SCROLL TO TOP */
+  .scroll-top{
+    position:fixed;bottom:30px;right:30px;width:46px;height:46px;border-radius:50%;
+    background:linear-gradient(135deg,var(--primary),var(--primary-2));color:#0a0a0f;
+    display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:700;
+    cursor:pointer;border:none;box-shadow:var(--glow);opacity:0;transform:translateY(20px);
+    transition:all .3s;z-index:40;
+  }
+  .scroll-top.show{opacity:1;transform:translateY(0)}
+
+  /* ANIMATIONS */
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease}
+  .fade-in.visible{opacity:1;transform:translateY(0)}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="nav">
+  <div class="container nav-inner">
+    <div class="logo">Yogesh<span>.</span></div>
+    <div class="nav-links">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+
+  <div class="container hero-grid">
+    <div>
+      <div class="pills">
+        <div class="pill"><span class="dot"></span> Open to opportunities</div>
+        <div class="pill">📍 Pune, India</div>
+      </div>
+
+      <h1>It's Yogesh <span class="gradient-text">Pawar.</span></h1>
+
+      <div class="role-line">
+        <span>Aspiring AIML Engineer</span>
+        <span class="sep"></span>
+        <span class="muted">Data Analyst</span>
+        <span class="sep"></span>
+        <span class="muted">Software Developer</span>
+      </div>
+
+      <p class="lead">
+        Computer Science (AIML) student pursuing B.Tech, passionate about crafting
+        impactful tech — from clean software to data-driven insights and intelligent
+        systems that solve real-world problems.
+      </p>
+
+      <div class="cta">
+        <a href="#projects" class="btn btn-primary">View Projects →</a>
+        <a href="#contact" class="btn btn-glass">✉ Contact Me</a>
+        <a href="#" class="btn btn-ghost">⬇ Resume</a>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><div class="num gradient-text">5+</div><div class="label">Technologies</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num gradient-text">B.Tech</div><div class="label">CS · AIML</div></div>
+        <div class="stat-divider"></div>
+        <div class="stat"><div class="num gradient-text">∞</div><div class="label">Curiosity</div></div>
+      </div>
+    </div>
+
+    <div class="profile-wrap">
+      <div style="position:relative">
+        <div class="ring"></div>
+        <div class="ring-2"></div>
+        <div class="profile-glow"></div>
+        <div class="profile">
+          <img src="https://i.postimg.cc/X7jX7mdH/IMG-1619.jpg" alt="Yogesh Govind Pawar - AIML Engineer Portrait" />
+        </div>
+
+        <div class="float-card fc-1">
+          <div class="ic">🧠</div>
+          <div><div class="lbl">Currently</div><div class="val">Learning AI/ML</div></div>
+        </div>
+        <div class="float-card fc-2">
+          <div class="ic">🎓</div>
+          <div><div class="lbl">Studying at</div><div class="val">MIT AOE</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Marquee -->
+  <div class="marquee" style="position:absolute;left:0;right:0;bottom:0">
+    <div class="marquee-track">
+      <span>Python<i class="mdot"></i></span><span>Java<i class="mdot"></i></span>
+      <span>C<i class="mdot"></i></span><span>SQL<i class="mdot"></i></span>
+      <span>Power BI<i class="mdot"></i></span><span>Excel<i class="mdot"></i></span>
+      <span>AI / ML<i class="mdot"></i></span><span>Data Analysis<i class="mdot"></i></span>
+      <span>Python<i class="mdot"></i></span><span>Java<i class="mdot"></i></span>
+      <span>C<i class="mdot"></i></span><span>SQL<i class="mdot"></i></span>
+      <span>Power BI<i class="mdot"></i></span><span>Excel<i class="mdot"></i></span>
+      <span>AI / ML<i class="mdot"></i></span><span>Data Analysis<i class="mdot"></i></span>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="kicker">About Me</div>
+      <h2>Who <span class="gradient-text">I Am</span></h2>
+    </div>
+    <div class="about-grid">
+      <div class="glass about-card fade-in">
+        <h3>👨‍💻 The Student</h3>
+        <p>I'm a first-year B.Tech student specializing in Computer Science with AIML at MIT Academy of Engineering, Pune. I love exploring how data and intelligent systems can shape tomorrow.</p>
+      </div>
+      <div class="glass about-card fade-in">
+        <h3>🚀 The Vision</h3>
+        <p>I aspire to grow as an AI/ML engineer and data analyst — building scalable, ethical, and meaningful tech that solves real problems and drives positive impact.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="kicker">Education</div>
+      <h2>Academic <span class="gradient-text">Journey</span></h2>
+    </div>
+    <div class="timeline">
+      <div class="tl-item fade-in">
+        <div class="glass tl-card">
+          <div class="tl-date">📅 2025 — Present</div>
+          <h3>B.Tech in Computer Science (AIML)</h3>
+          <p class="sub">Specialization in Artificial Intelligence & Machine Learning</p>
+          <div class="tl-meta">🎓 MIT Academy of Engineering (MIT AOE), Alandi</div>
+          <div class="tl-meta">📍 Pune, Maharashtra · First Year</div>
+          <div class="badge"><span class="dot"></span> Currently Enrolled</div>
+        </div>
+      </div>
+      <div class="tl-item fade-in">
+        <div class="glass tl-card" style="opacity:.7">
+          <div class="tl-date" style="color:var(--muted)">📅 Future</div>
+          <h3>Specialization & Internships</h3>
+          <p class="sub">Deepening expertise in machine learning, data engineering, and real-world AI applications through projects and internships.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="kicker">Skills</div>
+      <h2>Tech <span class="gradient-text">Toolbox</span></h2>
+    </div>
+    <div class="skills">
+      <div class="glass skill fade-in"><div class="icn">🐍</div><h4>Python</h4><p>Scripting, ML basics, data analysis</p></div>
+      <div class="glass skill fade-in"><div class="icn">☕</div><h4>Java</h4><p>OOP fundamentals & problem solving</p></div>
+      <div class="glass skill fade-in"><div class="icn">💻</div><h4>C</h4><p>Core programming logic</p></div>
+      <div class="glass skill fade-in"><div class="icn">🗄️</div><h4>SQL</h4><p>Querying & data management</p></div>
+      <div class="glass skill fade-in"><div class="icn">📊</div><h4>Power BI</h4><p>Dashboards & data visualization</p></div>
+      <div class="glass skill fade-in"><div class="icn">📈</div><h4>Excel</h4><p>Analysis, formulas, reporting</p></div>
+      <div class="glass skill fade-in"><div class="icn">🧠</div><h4>AI / ML</h4><p>Learning models & algorithms</p></div>
+      <div class="glass skill fade-in"><div class="icn">🔍</div><h4>Data Analysis</h4><p>Insight-driven decisions</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="container">
+    <div class="section-head fade-in">
+      <div class="kicker">Projects</div>
+      <h2>Featured <span class="gradient-text">Work</span></h2>
+    </div>
+    <div class="projects">
+      <div class="glass project fade-in">
+        <h3>📊 Sales Insights Dashboard</h3>
+        <p>An interactive Power BI dashboard analyzing sales trends, customer segments and KPIs.</p>
+        <div class="tags"><span class="tag">Power BI</span><span class="tag">Excel</span><span class="tag">SQL</span></div>
+      </div>
+      <div class="glass project fade-in">
+        <h3>🤖 ML Starter Notebook</h3>
+        <p>End-to-end Python notebook covering data prep, training and evaluation for beginners.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">scikit-learn</span><span class="tag">Pandas</span></div>
+      </div>
+      <div class="glass project fade-in">
+        <h3>💼 Personal Portfolio</h3>
+        <p>This very portfolio — built with HTML, CSS and a focus on clean, modern UI.</p>
+        <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">UI/UX</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="container contact fade-in">
+    <div class="section-head">
+      <div class="kicker">Contact</div>
+      <h2>Let's <span class="gradient-text">Connect</span></h2>
+    </div>
+    <p style="color:var(--muted)">Open to internships, collaborations and learning opportunities. Feel free to reach out!</p>
+    <div class="contact-links">
+      <a href="mailto:pawaryogesh0891.com" class="btn btn-primary">✉ Email Me</a>
+      <a href="http://linkedin.com/in/yogesh-pawar-46694b381" class="btn btn-glass">🔗 LinkedIn</a>
+      <a href="#" class="btn btn-glass">🐙 GitHub</a>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 Yogesh Govind Pawar. Built with ❤ using HTML & CSS.</footer>
+
+<button class="scroll-top" id="scrollTop" aria-label="Scroll to top">↑</button>
+
+<script>
+  // Scroll-to-top
+  const st=document.getElementById('scrollTop');
+  window.addEventListener('scroll',()=>{
+    st.classList.toggle('show',window.scrollY>400);
+  });
+  st.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+
+  // Fade-in on scroll
+  const io=new IntersectionObserver((es)=>{
+    es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}});
+  },{threshold:.12});
+  document.querySelectorAll('.fade-in').forEach(el=>io.observe(el));
+</script>
+</body>
+</html>
